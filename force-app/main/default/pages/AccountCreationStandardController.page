@@ -1,0 +1,65 @@
+<apex:page standardController="Account" extensions="ContactDisplayControllerForExtention,StudentRecordDisplayController">
+ 
+
+<apex:pageMessages >
+    
+</apex:pageMessages>
+
+    <apex:tabPanel >
+        <apex:tab label="Account Insert">  
+            <apex:form >
+                <apex:pageBlock title="Account Info">
+                    <apex:pageBlockSection title="Account Information" collapsible="false">
+                        <apex:inputField value="{!Account.Name}" />
+                        <apex:inputField value="{!Account.Type}" />
+                        <apex:inputField value="{!Account.Rating}" />  
+                    </apex:pageBlockSection>
+
+                    <apex:pageBlockSection title="Additional Details" collapsible="True">  
+                        <apex:inputField value="{!Account.CustomerPriority__c}" />
+                        <apex:inputField value="{!Account.SLAExpirationDate__c}" />
+                    </apex:pageBlockSection>
+
+                    <apex:pageBlockButtons location="bottom">
+                        <apex:commandButton value="save" action="{!save}"/>
+                    </apex:pageBlockButtons>
+                
+                </apex:pageBlock>
+            </apex:form>
+                
+                <apex:pageBlock >
+                    <apex:pageBlockTable value="{!studentList}" var="std">
+                        <apex:column value="{!std.name}"/>
+                        <apex:column value="{!std.course_opted__c}"/>
+                    </apex:pageBlockTable>
+                </apex:pageBlock>
+
+                <apex:pageBlock >
+                    <apex:pageBlockTable value="{!accList}" var="acc">
+                        <apex:column value="{!acc.name}"/>
+                        <apex:column value="{!acc.type}"/>
+                    </apex:pageBlockTable>
+                </apex:pageBlock>
+    </apex:tab> 
+
+    <apex:tab label="Contact list">
+        <apex:pageBlock title=" Contact Information">
+            <apex:pageBlockTable value="{!conList}" var="conRec" id="CTable" >
+                
+                <apex:column headerValue="Contact Name"> 
+                <apex:outputLink value="/{!conRec.Id}">{!conRec.lastname}</apex:outputLink>
+                </apex:column>
+                <!-- <apex:column value="{!conRec.lastname}" /> of no use as last name is already displayed in output link--> 
+                <apex:column value="{!conRec.Accountid}" />  <!-- ye accountid hei pr account name show karega in link formate salesforce feture  sirf parent object ke liye -->
+                <apex:column value="{!conRec.phone}"/>
+                <apex:column value="{!conRec.email}"/>
+                <apex:column value="{!conRec.createddate}"/>
+                
+                
+                </apex:pageBlockTable>
+        </apex:pageBlock>
+    
+    </apex:tab>
+</apex:tabPanel>
+    
+</apex:page>

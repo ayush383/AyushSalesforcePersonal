@@ -1,0 +1,67 @@
+<apex:page controller="CustomAccOppConController" sidebar="false">
+
+<apex:pageMessages >
+    
+</apex:pageMessages>
+
+
+    <apex:form >  <!-- input fields should being in form tag -->
+
+        <apex:pageBlock title="Resource Details">
+
+            <apex:pageBlockSection title=" Account Information" columns="2" >
+                <apex:inputField value="{!accobj.name}"/>
+                <apex:inputField value="{!accobj.NumberofEmployees}"/>
+                <apex:inputField value="{!accobj.type}"/>
+                <apex:inputField value="{!accobj.rating}"/>
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Contact Information" collapsible="true" >
+                <apex:inputField value="{!ConObj.LastName}"/>
+                <apex:inputField value="{!ConObj.phone}" required="true"/>
+                <apex:inputField value="{!ConObj.email}"/>
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Opportunity Information">
+                <apex:inputField value="{!OppObj.Name}"/>
+                <apex:inputField value="{!OppObj.StageName}"/>
+                <apex:inputField value="{!OppObj.CloseDate}"/>
+            </apex:pageBlockSection>
+
+            <apex:pageBlockButtons location="bottom">
+                <apex:commandButton value="Press To save" action="{!PressToSave}"/>
+            </apex:pageBlockButtons>
+
+        </apex:pageBlock>
+    
+     </apex:form>   <!-- as here input fields end so closing the form tag here -->
+
+         <apex:pageBlock > <!-- new page block to display the account records. -->
+
+            <apex:pageBlockTable value="{!accList}" var="acc">   
+                <apex:column value="{!acc.name}"/>
+                <apex:column value="{!acc.type}"/>
+                <apex:column value="{!acc.Rating}"/>
+                <apex:column value="{!acc.numberofemployees}"/>
+            </apex:pageBlockTable> 
+
+            <apex:pageBlockTable value="{!ConList}" var="con">   
+                <apex:column value="{!con.LastName}"/>
+                <apex:column value="{!con.AccountId}"/>
+                <apex:column value="{!con.Email}"/>
+                <apex:column value="{!con.Phone}"/>
+            </apex:pageBlockTable> 
+
+            <apex:pageBlockTable value="{!OppList}" var="opp">   
+                <apex:column value="{!opp.name}"/>
+                <apex:column value="{!opp.AccountId}"/>
+                <apex:column value="{!opp.Amount}"/>
+                <apex:column value="{!opp.stagename}"/>
+            </apex:pageBlockTable> 
+
+        </apex:pageBlock>
+    
+   
+    
+
+</apex:page>

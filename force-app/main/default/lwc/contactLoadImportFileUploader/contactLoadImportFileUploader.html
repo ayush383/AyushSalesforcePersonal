@@ -1,0 +1,32 @@
+<template>
+    <lightning-card title="Contact CSV Import" icon-name="standard:contact">
+        <div class="slds-m-around_medium">
+            <!-- File Upload -->
+            <lightning-file-upload
+                label="Upload Files"
+                accept=".csv"
+                onuploadfinished={handleUploadFinished}
+                >
+            </lightning-file-upload>
+
+            By manual not using lightning-file-upload
+            <div class="slds-m-top_medium slds-align_absolute-center">
+                <lightning-button 
+                    label="Or Drop Files"
+                    onclick={openFileSelector}
+                    variant="brand">
+                </lightning-button>
+                 <!-- input type="file" : This is the real file input element in HTML.(input type="file")  -->
+                 <input type="file"     
+                       accept=".csv" 
+                       onchange={handleFileChange} 
+                       class="hiddenFileInput"/>
+            </div>
+
+            <!-- Show Status -->
+            <template if:true={message}>
+                <div class={messageClass}>{message}</div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

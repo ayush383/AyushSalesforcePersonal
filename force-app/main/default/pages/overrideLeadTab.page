@@ -1,0 +1,17 @@
+<apex:page standardController="lead" recordSetVar="leads" tabstyle="lead" sidebar="false">
+  <apex:pageBlock >
+    <apex:form >
+      <apex:panelGrid columns="2">
+        <apex:outputLabel value="View:"/>
+        <apex:selectList value="{!filterId}" size="1">
+          <apex:actionSupport event="onchange" rerender="list"/>
+          <apex:selectOptions value="{!listviewoptions}"/>
+        </apex:selectList>
+      </apex:panelGrid>
+      <apex:pageBlockTable value="{!leads}" var="l" id="list">
+        <apex:column value="{!l.name}"/>
+          <apex:column value="{!l.OwnerId}"/>
+      </apex:pageBlockTable>
+    </apex:form>
+  </apex:pageBlock>
+</apex:page>

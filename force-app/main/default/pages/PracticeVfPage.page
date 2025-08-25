@@ -1,0 +1,35 @@
+<apex:page standardController="account" sidebar="false">
+<apex:tabPanel >
+    <apex:tab label="First Page">
+   <apex:form >
+    <apex:pageBlock title="Hero Page">
+    <apex:pageBlockSection title="Details">
+        <apex:outputField value="{!Account.Name}"/>
+    <apex:inputField value="{!account.name}"/>
+        <apex:inputField value="{!Account.NumberofEmployees}"/>
+       
+
+    </apex:pageBlockSection>
+
+
+    <apex:pageBlockSection title="Works">
+
+    </apex:pageBlockSection>
+    <apex:pageBlockButtons >
+        <apex:commandButton value="Save" action="{!save}"/>
+       </apex:pageBlockButtons>
+    </apex:pageBlock>
+
+   </apex:form>
+</apex:tab>
+
+<apex:tab label=" 2nd page">
+
+<apex:pageBlock title="Heroine">
+
+
+</apex:pageBlock>
+
+</apex:tab>
+</apex:tabPanel>
+</apex:page>

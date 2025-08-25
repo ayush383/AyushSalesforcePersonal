@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="Fetch Account Record on Button Click">
+       <div>
+            <lightning-button 
+                class="slds-m-bottom_medium"
+                variant="brand"
+                label="Fetch Records" 
+                onclick={handleFetchRecords}>
+            </lightning-button>
+        </div> 
+        <div>
+            <template if:true={showTable}>
+                <lightning-datatable 
+                    key-field="Id" 
+                    data={accounts} 
+                    columns={columns}>
+                </lightning-datatable>
+            </template>
+        </div>
+        <div>
+            <lightning-button
+            class="slds-m-bottom_medium"
+            variant="Reset"
+            label="Remove Records" 
+            onclick={RemoveFetchRecords}>
+        </lightning-button>
+        </div>
+    </lightning-card> 
+</template>

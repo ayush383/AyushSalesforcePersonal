@@ -1,0 +1,50 @@
+<apex:page standardController="Service__c"  sidebar="false" extensions="ServiceDiaplay">
+    
+ <apex:form >
+    
+    <apex:pageBlock title="Service Info">
+        
+        
+        <apex:pageBlockSection title="Service Information" collapsible="true">
+            <apex:inputField value="{!Service__c.Name}" />
+      <apex:inputField value="{!Service__c.Opportunity__c}" />
+         
+            <apex:inputField value="{!Service__c.hours__c}" />
+            <apex:inputField value="{!Service__c.rate__c}" />
+           
+          
+       
+        
+        </apex:pageBlockSection>
+        
+         
+        <apex:pageBlockButtons location="top">
+        
+        <apex:commandButton value="save" action="{!save}" />
+        
+        </apex:pageBlockButtons>
+        
+        </apex:pageBlock>
+    
+    
+    </apex:form>
+    
+    
+    
+    <apex:pageBlock title=" Service Information" >
+    
+    <apex:pageBlockTable value="{!serviceList}" var="SerRec" >
+        
+        <apex:column value="{!SerRec.Name}" />
+            <apex:column value="{!SerRec.Opportunity__c}" />
+        
+        <apex:column value="{!SerRec.hours__c}" />
+        <apex:column value="{!SerRec.rate__c}" />
+        <apex:column value="{!SerRec.Project_estimation__c}" />
+      <apex:column value="{!SerRec.createddate }" />
+       
+        </apex:pageBlockTable>
+    </apex:pageBlock>
+    
+    
+</apex:page>

@@ -1,0 +1,14 @@
+<apex:page controller="CustomAccountListController">
+    <apex:form >
+    <apex:pageBlock title="Account Records">
+        <apex:pageBlockTable value="{!accounts}" var="acc">
+            <apex:column value="{!acc.Name}" />
+        </apex:pageBlockTable>
+        <apex:pageBlockButtons >
+            <apex:commandButton action="{!previousPage}" value="Previous" rendered="{!setController.hasPrevious}" />
+        <apex:commandButton action="{!nextPage}" value="Next" rendered="{!setController.hasNext}" />
+        </apex:pageBlockButtons>
+    </apex:pageBlock>
+    
+</apex:form>
+</apex:page>

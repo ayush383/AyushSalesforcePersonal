@@ -1,0 +1,18 @@
+<apex:page controller="AccountWrapperController">
+    <apex:form >
+        <apex:pageBlock title="Account List with Checkbox">
+            <apex:pageMessages />
+
+            <apex:pageBlockTable value="{!accountWrapperList}" var="accWrap">
+                <apex:column headerValue="Select">
+                    <apex:inputCheckbox value="{!accWrap.isSelected}" />
+                </apex:column>
+                <apex:column value="{!accWrap.acc.Name}" headerValue="Account Name" />
+                <apex:column value="{!accWrap.acc.Type}" headerValue="Type" />
+                <apex:column value="{!accWrap.acc.Industry}" headerValue="Industry" />
+            </apex:pageBlockTable>
+
+            <apex:commandButton value="Process Selected Accounts" action="{!processSelectedAccounts}" />
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,60 @@
+<apex:page controller="QueryPageController">
+    <apex:pageMessages >
+
+    </apex:pageMessages>
+
+<apex:form >
+
+    <apex:pageBlock title="welcome to QueryEditor">
+
+        <apex:pageBlockSection title="Write your Query Here" collapsible="false">
+
+            <apex:inputTextarea value="{!TextQuery}" rows="7" cols="200"/>
+
+        
+
+
+        </apex:pageBlockSection>
+
+
+
+        <apex:pageBlockButtons location="Bottom">
+
+            <apex:commandButton action="{!search}" value="search the record" reRender="rTable" />
+
+
+        </apex:pageBlockButtons>
+
+    </apex:pageBlock>
+
+    <apex:pageBlock >
+        <apex:pageBlockTable value="{!ResultList}" var="result" id="rTable">
+        <apex:column value="{!result.id}"/>
+         <apex:column value="{!result}"/>
+        </apex:pageBlockTable>
+    </apex:pageBlock>    
+
+
+
+
+    </apex:form>
+
+   
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</apex:page>

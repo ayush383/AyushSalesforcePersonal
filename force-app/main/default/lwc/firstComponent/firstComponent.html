@@ -1,0 +1,304 @@
+<template>
+
+    <div>From Zero to Hero </div>
+<!-------------------- One way Data Binding (allowed by default from js to html) ------------------ --> 
+
+<!-- ------------------ 
+ Two way Data Binding (Not allowed by default)
+**  Example to show two way data Binding directly. not using @track as value assigned directely to  simple property(variable) are tracked by LWC engine 
+    but  value assigned to  Object or array and not Tracked By LWC Engine so we have to use  
+1 - @track for them or  
+2- using shallow copy method  
+------------------ -->
+
+    <lightning-card  title="First component">    <!-- from Salesforce lightning component library  for card Style -->
+        
+        <div class="slds-m-around_medium">          <!-- from SLDS for margin medium Style    SLDS - salesforce lightning Design System-->
+            
+            <div>Two Way Data Binding</div>             <!-- one way data binding is by default allowed by LWC for primitive and object datatype but not for array  -->
+            
+            <lightning-input 
+                value="Enter your name" 
+                onkeyup={handleNameChange}>  <!--onkeyup is a event which will call the handleNameChange method in js file on keyup event -->
+            </lightning-input>
+            
+            <div>{fullname} is a {title}</div> 
+                        
+        </div>  
+        
+    </lightning-card>
+
+<!-------------------------------------- -->
+
+
+
+<!-- ------------------ Using @track Decorator ------------------ -->
+    <lightning-card  title="Reactive nature using @Track Decorator">    
+        
+        <div class="slds-m-around_medium">          
+            <lightning-input 
+                label="Enter your City"
+                value="Enter your city"
+                onchange={handlecityChange}>
+                  <!-- onchange - The action triggered when a value attribute changes. -->
+            </lightning-input>
+            
+            <div>{address.city} is your city </div>  
+            <!-- hi 
+                The address.city value is dynamically changing because of the @track decorator in the corresponding JavaScript file.
+            -->
+            
+                   
+        </div>  
+        
+    </lightning-card>
+<!------------------ Another Example to see  use of target.value.name-------------------- -->
+
+    <lightning-card  title="Reactive nature using @Track Decorator and see  use of target.value.name">    
+        
+        <div class="slds-m-around_medium">          
+            <lightning-input
+                name="Country"    
+                label="Enter your Country"
+                onchange={handlefieldChange}>
+            </lightning-input>
+            <lightning-input
+                name="ZipCode"
+                label="Enter your ZipCode"
+                onchange={handlefieldChange}>
+            </lightning-input>
+            
+            <div>{address.country} is your Country </div>
+            <div>{address.pinCode} is your Zip </div>  
+            <!-- hi 
+                The address.city value is dynamically changing because of the @track decorator in the corresponding JavaScript file.
+            -->
+            
+                   
+        </div>  
+        
+    </lightning-card>
+
+
+
+
+<!---------------------------------------->
+
+<!-- ------------------ Using shallow copy method  ------------------ -->
+<lightning-card  title="Reactive nature using shallow copy method alternative of track">    
+        
+    <div class="slds-m-around_medium">          
+        <lightning-input 
+            value="Enter your state"
+            onchange={handleStateChange}>
+        </lightning-input>
+        
+        <div>{address.state} is your state </div>  
+
+        <!-- The address.state value is dynamically changing because of the shallow copy method in the corresponding JavaScript file.and then updating the old value 
+         of state with new value of state using this.address = {...this.address, state: event.target.value}; -->
+         
+               
+    </div>  
+    
+</lightning-card>
+
+<!-- ------------------ Getter methods  ------------------ -->
+
+<lightning-card  title="Getter method">    
+        
+    <div class="slds-m-around_medium">          
+         
+        <div>first name in user array is {firstuser}</div>
+        <!-- <div>first name of user array is {user[0]}</div>  this will not work as thai way we can't get values from array in one way data binding as one way data binding is only useful in direct assignment  and object type   --> 
+        <div>multiplication of {num1} and {num2} is {multiply}</div>
+        <!-- <div>multiplication of {num1} and {num2} is {{num1}*{num2}}</div> this will not work as expression is not allowed in template  -->
+    </div>  
+    
+</lightning-card>
+
+
+<!-- ------------------ Conditional Rendering  ------------------ -->
+    <!-- if:true && if:false -->
+
+<lightning-card  title="Conditional Rendering using if:true && if:false">    
+        
+    <div class="slds-m-around_medium">          
+        <lightning-button 
+            variant="brand" 
+            label="press me" 
+            title="Primary action" 
+            onclick={Clickmeforiftrueaction} 
+            class="slds-m-left_x-small">
+        </lightning-button>
+
+         <template if:true={isvisible}>   <!--if:true is used to check if the value of isvisible is true or false -->
+                <div>Hurray!!  you clicked the button</div>
+        </template> 
+
+        <template if:false={isvisible}> 
+            <div>Click me to see the message</div>
+        </template> 
+    </div> 
+    <!-- using getters -->
+     <div class  = "slds-m-around_medium">
+     <div> Using Getter method </div>
+            <lightning-input 
+                    label="Enter Hello"
+                    value=""
+                    onchange={hellohandler}>  
+                    <!-- this will call the hellohandler method on change of input value which creates event. -->
+            </lightning-input>
+            <template if:true={hellomethod}> <!-- yaha pe variable nahi method dale hei jo ki getter method hei which return true and false . -->
+                <!-- this will check if hellomethod is true or false.  -->
+                    <div> Hello!!  you entered Hello</div>
+            </template>
+        </div>
+     
+    
+</lightning-card>
+
+
+
+<!--
+-----------------template looping --------------------------------------------------
+
+Template looping is used to iterate over an array or an array of objects and display the values in the template.
+1 way - using for:each directive 
+2 way - using iterator
+ template looping using for:each and for:item and for:index -->
+
+    <lightning-card  title="Template looping using for:each">    
+        
+        <div class="slds-m-around_medium">   
+                <template for:each = {Cars} for:item="car" for:index="index"> 
+                                <!-- list         single car       current index   -->
+
+                     <ul key = {car} class="slds-has-dividers_around-space">  <!-- key is used to uniquely identify the element in the list  compulsory as it helps LWC engine -->
+                        <!-- unique chiz ye ek simple cars ka array hei to is liye key and item dono car hi hei isme. -->
+                        <li class="slds-item">    <!--  ul and li is from component library for vertical table and list. -->
+                             {car}      <!--item -->
+                        </li>                      <!--for:item is used to get the value of the current iteration  -->
+                    </ul>
+                </template>   
+           
+        </div> 
+        
+        <!-- Template looping using for:each on array of object -->
+    
+    </lightning-card>
+       
+
+    <lightning-card  title="Template looping using for:each on array of object ">    
+        
+        <div class="slds-m-around_medium">   
+            <ul class="slds-has-dividers_around-space">
+                <template for:each = {ceolist} for:item="ceo" for:index="index"> 
+                <li class="slds-item" key = {ceo.id}> 
+                    <strong>{ceo.name}</strong> is the CEO of {ceo.company}
+                </li>                                
+                </template>   
+            </ul>
+    </div> 
+    </lightning-card>   
+
+<!-- Template looping using Iterator  -->
+
+
+<lightning-card  title="Template looping using Iterator">    
+    <div class="slds-m-around_medium">   
+            <template iterator:ceo = {ceolist} >    <!--iterator is used to iterate over the array of object. ceo is alias for each object(currentItem) in an array -->
+                <!-- iterator:currentItem = {list}   -->
+                <div key = {ceo.value.id}>          <!-- key is used to uniquely identify the element in the list  compulsory as it helps LWC engine should always be in parent tag i.e first tag -->
+              <!--   currentItem.value.PropertyName/variable    value - to fetch the value of/from the currentItem
+                                                                index - to fetch the index of the currentItem
+                                                                first - to check if the currentItem is first in the list
+                                                                last - to check if the currentItem is last in the list -->
+                    <ul  class="slds-has-dividers_around-space">  
+
+                        <template if:true={ceo.first}>  <!-- ceo.first is property of Iterator this make it diffrent from for:each . if:true is to check if value is first item from list or not -->
+                            <div class=" slds-box slds-theme_shade">
+                                <strong>List of top companies are:</strong>
+                            </div>
+                            
+                        </template>
+
+                            <li class="slds-item"> <strong>{ceo.value.company}</strong> is owned by  {ceo.value.name} <!-- ceo.value is used to get the value of the current iteration like name, id, company etc mentioned in object  -->
+                            </li> 
+                        
+                        <template if:true={ceo.last}>  <!-- ceo.last is property of Iterator this make it diffrent from for:each . if:true is to check if value is last item from list or not-->
+                            <div class=" slds-box slds-theme_shade">
+                                <strong>Thankyou for reading the list</strong>
+                            </div>
+                            
+                        </template>
+                    </ul>
+                </div>
+
+                
+            </template>   
+    
+    </div> 
+</lightning-card>   
+
+
+
+
+
+
+
+
+<!-- ____________________________________________________________________________________________________________________________________________________________ -->
+
+
+
+
+
+
+
+
+<!-- ____________________________________________________________________________________________________________________________________________________________ -->
+
+
+
+
+
+
+
+
+
+<!-- ____________________________________________________________________________________________________________________________________________________________ -->
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ____________________________________________________________________________________________________________________________________________________________ -->
+
+
+
+
+
+
+
+
+<!-- ____________________________________________________________________________________________________________________________________________________________ -->
+
+
+
+
+
+
+
+
+
+<!-- ____________________________________________________________________________________________________________________________________________________________ -->
+
+</template>

@@ -1,0 +1,23 @@
+<template>
+    
+    <lightning-card  title="Child Card">
+        
+        
+
+        <!-- <div class="slds-m-top_medium">{itemName}</div> -->
+        <lightning-input 
+        type="text" 
+        label="You Are In Child Component" 
+        value={itemName}>
+        </lightning-input>
+        <lightning-button
+            variant="brand" 
+            label="Click to clear coming from child component" 
+            onclick={ItemNameCustomValue}>
+        </lightning-button>
+        <!-- <div>{itemName}</div> -->
+      
+    </lightning-card>
+
+
+</template>

@@ -1,0 +1,42 @@
+<template>
+    
+    <lightning-card  title="LWC Card component">
+        
+        <div class="slds-m-around_medium">
+            <lightning-input 
+            type="text" 
+            label="Enter Course Name"
+            onkeyup={changeHandler}>
+            </lightning-input>
+            <div> {Name} is a course of {title} </div>
+
+        </div>  
+    </lightning-card>
+
+    <lightning-card  title="@Track Properties">
+        
+        <div class="slds-m-around_medium">
+
+            <lightning-input name = "firstName" label="Enter firstName Name" onchange={handleChange}></lightning-input>
+            <lightning-input name = "lastName" label="Enter lasttName Name" onchange={handleChange}></lightning-input>
+            <div> Your Full Name is : {fullName.firstName} {fullName.lastName}</div>
+
+
+
+
+            <lightning-input 
+            type="text" 
+            label="Enter city Name"
+            onkeyup={TrackHandler}>
+            </lightning-input>
+            <div> {Address.city} is my city </div>
+            
+            <lightning-input label="Enter State" value={inputValue} onchange={handleInputChange}></lightning-input>
+            <lightning-button  variant="brand" label="Enter " onclick={displayValue}></lightning-button>
+            <div class="slds-m-top_medium">My State is {displayedValue}</div>
+            
+
+        </div>  
+    </lightning-card>
+
+</template>

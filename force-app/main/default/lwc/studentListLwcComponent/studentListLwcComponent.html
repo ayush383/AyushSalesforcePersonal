@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title="Student List using @wire decorator">
+        <lightning-datatable
+            key-field="Id"
+            data={students}
+            columns={columns}>
+        </lightning-datatable>
+            
+            <!-- key-field="Id": This attribute specifies the field in the data that uniquely identifies each row
+            data={students}: This attribute binds the data to be displayed in the datatable. sara data basically
+            columns={columns}: This attribute defines the columns of the datatable. heading jisme field ka name hota hei  -->
+
+    </lightning-card>
+</template>
+
+
+<!-- <lightning-datatable>: This is a standard Lightning Web Component used to display data in a tabular format, similar to an HTML table.
+
+    key-field="Id": This attribute specifies the field in the data that uniquely identifies each row. In this case, it's set to "Id", indicating that the "Id" field of each record in the data will serve as the unique identifier.
+    
+    data={students}: This attribute binds the data to be displayed in the datatable. The students variable is expected to contain an array of objects, where each object represents a row of data to be displayed in the table.
+    
+    columns={columns}: This attribute defines the columns of the datatable. The columns variable is expected to be an array of objects, where each object represents a column in the table. Each column object contains properties like label (the display name of the column), fieldName (the Api name of the field in the data object), and type (the data type of the column).
+    
+    hide-checkbox-column="true": This attribute is used to hide the checkbox column that appears by default in the datatable. Setting it to "true" hides the checkbox column.
+    
+    So, in summary, this code snippet sets up a lightning-datatable component to display tabular data. It specifies the data to be displayed (students), the columns to be shown (columns), and sets the Id field as the unique identifier for each row. Additionally, it hides the checkbox column that is usually present in the datatable. -->
