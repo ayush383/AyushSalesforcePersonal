@@ -3,6 +3,7 @@ public class AccountActionHandler {
 /* ________________________________________________________________________________________________________________________________________________________________________________________ */
 
      //when a account is created it should also create a contact of account name(acct name  = cont.lastname)
+     //git updated 
     public static void createContact(list<Account> accountList){
         
         list<contact> contactlist= new list<contact>();
